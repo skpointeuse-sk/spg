@@ -2,7 +2,7 @@ import json
 LOGO="https://cdn.shopify.com/s/files/1/0956/3629/1970/files/Bien_2_99d9e34f-89b6-4295-9795-2851e45c5007.png?v=1769124011"
 LOGO2="https://cdn.shopify.com/s/files/1/0956/3629/1970/files/Bien.png?v=1768999406"
 CAL="https://cal.com/sandrine-rdv"
-GOOGLE="https://www.google.com/search?q=magnetiseur+herblay&hl=fr#vhid=/g/11yrvb_7_k&vssid=lcl"
+GOOGLE="https://www.google.com/maps/place/Sandrine+Pazec+Magn%C3%A9tiseur/data=!4m7!3m6!1s0x47e66151135b5027:0x9a37c8eb8d68348!8m2!3d48.9937218!4d2.1658058!9m1!1b1"
 FB="https://www.facebook.com/people/Sandrine-Pazec-Gouget/61555835263254/"
 IG="https://www.instagram.com/sandrine_bienplus"
 HEAD="""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="Sandrine Pazec Gouget, magnétiseuse et Maître Reiki à Herblay-sur-Seine. Soins énergétiques holistiques."><link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body>"""

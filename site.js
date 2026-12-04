@@ -20,10 +20,10 @@ const cf=document.getElementById('cf');if(cf)cf.onsubmit=async e=>{e.preventDefa
 document.querySelectorAll('[data-ck]').forEach(a=>a.onclick=e=>{e.preventDefault();const d=document.createElement('div');d.className='ckb';d.innerHTML=`<div class="ckc"><h4>Préférences en matière de cookies et de confidentialité</h4><div class="bt"><button data-a="1">Accepter tout</button><button data-a="0">Refuser tout</button><button data-a="s">Enregistrer mes choix</button><button data-a="x">✕</button></div><p><b>Vous contrôlez vos données</b></p><label><input type="checkbox" checked disabled> Strictement nécessaires</label><small>Cookies techniques nécessaires au bon fonctionnement du site.</small><label><input type="checkbox"> Personnalisation</label><small>Mémorisent vos actions pour personnaliser votre prochaine visite.</small><label><input type="checkbox"> Publicitaires</label><small>Ce site n'utilise aucun cookie publicitaire.</small><label><input type="checkbox"> Analyses</label><small>Mesure d'audience anonyme, sans cookie (Vercel Web Analytics).</small></div>`;d.onclick=ev=>{const t=ev.target;if(t===d||t.dataset.a){try{localStorage.setItem('ck',t.dataset.a||'x')}catch(_){}d.remove()}};document.body.appendChild(d)});
 const nc=document.querySelector('.nclose');if(nc)nc.onclick=()=>nav.classList.remove('o');
 const mr=document.getElementById('mar'),tk=document.getElementById('trk');
-if(mr&&tk&&matchMedia('(hover:none)').matches){let x0=0,t0=0;
+if(mr&&tk&&matchMedia('(hover:none)').matches){let x0=0,t0=0,bouge=false;
 const cur=()=>{const t=getComputedStyle(tk).transform;return t&&t!=='none'?new DOMMatrixReadOnly(t).m41:0};
 const wrap=v=>{const h=tk.offsetWidth/2;v=v%h;return v>0?v-h:v};
-mr.addEventListener('touchstart',e=>{t0=cur();tk.style.animation='none';tk.style.transform=`translateX(${t0}px)`;x0=e.touches[0].clientX},{passive:true});
-mr.addEventListener('touchmove',e=>{tk.style.transform=`translateX(${wrap(t0+e.touches[0].clientX-x0)}px)`},{passive:true});
+mr.addEventListener('touchstart',e=>{t0=cur();tk.style.animation='none';tk.style.transform=`translateX(${t0}px)`;x0=e.touches[0].clientX;bouge=false},{passive:true});
+mr.addEventListener('touchmove',e=>{if(Math.abs(e.touches[0].clientX-x0)>8)bouge=true;tk.style.transform=`translateX(${wrap(t0+e.touches[0].clientX-x0)}px)`},{passive:true});
 mr.addEventListener('contextmenu',e=>e.preventDefault());
-mr.addEventListener('click',e=>e.preventDefault())}
+mr.addEventListener('click',e=>{if(bouge)e.preventDefault()})}
