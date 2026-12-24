@@ -23,7 +23,7 @@ on('[data-rp]',b=>{const x=$('#rb'+b.dataset.rp);x.hidden=!x.hidden});
 on('[data-send]',async b=>{const[article,parent]=b.dataset.send.split('/'),m=b.previousElementSibling.value.trim();if(!m)return;await J('/api/comments',{method:'POST',body:JSON.stringify({article,parent,message:m})});load()})}
 const show=()=>{$('#lg').hidden=true;$('#ad').hidden=false;load()};
 J('/api/login').then(r=>r.json()).then(r=>r.admin&&show()).catch(()=>{});
-$('#lf').onsubmit=async e=>{e.preventDefault();const r=await J('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});r.ok?show():$('#le').textContent='Mot de passe incorrect'};
+$('#lf').onsubmit=async e=>{e.preventDefault();const r=await J('/api/login',{method:'POST',body:JSON.stringify({password:$('#pw').value})});r.ok?show():$('#le').textContent=r.status===429?'Trop d\'essais, réessayez dans 15 minutes.':'Mot de passe incorrect'};
 $('#lo').onclick=async()=>{await J('/api/login',{method:'DELETE'});location.reload()};
 $('#pb').onclick=async()=>{const t=$('#tt').value.trim(),h=ed.innerHTML.trim();$('#pe').textContent='';if(!t||!ed.textContent.trim()&&!ed.querySelector('img')){$('#pe').textContent='Titre et contenu requis.';return}
 $('#pb').disabled=true;const ex=$('#ex').value.trim()||ed.textContent.trim().slice(0,200)+'…';

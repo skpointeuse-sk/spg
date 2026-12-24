@@ -1,4 +1,4 @@
-import {isAdmin,readJson,writeJson,listAll,del,body} from './_lib.js';
+import {isAdmin,readJson,writeJson,listAll,del,body,tooMany,hit} from './_lib.js';
 const ID=/^[a-z0-9]{3,20}$/,CID=/^[a-z0-9]+$/;
 export default async function handler(req,res){try{
 const adm=isAdmin(req),q=req.query;
@@ -9,12 +9,14 @@ const bl=await listAll(all?'comments/':`comments/${q.article}/`);
 let c=(await Promise.all(bl.map(b=>readJson(b.pathname)))).filter(Boolean);
 if(!all)c=c.filter(x=>x.approved);
 if(!adm)c=c.map(({email,...r})=>r);
+if(!all)c=c.map(({id,nom,message,date,admin,parent})=>({id,nom,message,date,admin,parent}));
 c.sort((a,b)=>a.date.localeCompare(b.date));res.setHeader('Cache-Control','no-store');return res.json({comments:c})}
 if(req.method==='POST'){const b=body(req);
 if(b._gotcha)return res.json({ok:true});
 if(!ID.test(b.article||''))return res.status(400).json({error:'Champs invalides'});
 const message=String(b.message||'').trim().slice(0,1500);
 if(!message)return res.status(400).json({error:'Message vide'});
+if(!adm){if(tooMany(req,'com',5,6e5))return res.status(429).json({error:'Trop de messages, réessayez plus tard'});hit(req,'com')}
 let parent='';
 if(b.parent&&CID.test(b.parent)){const pc=await readJson(`comments/${b.article}/${b.parent}.json`);if(pc&&pc.approved)parent=pc.id}
 const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6),date=new Date().toISOString();

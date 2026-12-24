@@ -12,7 +12,7 @@ if(!isAdmin(req))return res.status(401).json({error:'Non autorisé'});
 if(req.method==='POST'){const{titre,extrait,cover,contenu}=body(req);
 if(!titre||!contenu)return res.status(400).json({error:'Titre et contenu requis'});
 const n=Date.now().toString(36);
-await writeJson(`articles/${n}.json`,{id:n,titre:String(titre).slice(0,200),extrait:String(extrait||'').slice(0,300),cover:cover||'/assets/favicon.png',contenu:String(contenu),date:new Date().toISOString(),auteur:'Sandrine Pazec Gouget'});
+await writeJson(`articles/${n}.json`,{id:n,titre:String(titre).slice(0,200),extrait:String(extrait||'').slice(0,300),cover:/^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+|\/assets\/[\w.-]+)$/.test(cover||'')?cover:'/assets/favicon.png',contenu:String(contenu),date:new Date().toISOString(),auteur:'Sandrine Pazec Gouget'});
 return res.json({id:n})}
 if(req.method==='DELETE'){if(!ID.test(id))return res.status(400).end();
 for(const b of await listAll(`articles/${id}.json`))await del(b.url);

@@ -8,3 +8,8 @@ export const writeJson=(p,o)=>put(p,JSON.stringify(o),{access:'private',addRando
 export const listAll=async prefix=>{const o=[];let cursor;do{const r=await list({prefix,cursor});o.push(...r.blobs);cursor=r.hasMore?r.cursor:undefined}while(cursor);return o};
 export const body=req=>typeof req.body==='string'?JSON.parse(req.body||'{}'):(req.body||{});
 export{del};
+const hits=new Map();
+const ip=req=>String(req.headers['x-real-ip']||req.headers['x-forwarded-for']||'?').split(',')[0].trim();
+// Limite par instance : freine les essais en rafale sans base de données.
+export const tooMany=(req,key,max,ms)=>{const k=key+ip(req),now=Date.now(),l=(hits.get(k)||[]).filter(t=>now-t<ms);hits.set(k,l);return l.length>=max};
+export const hit=(req,key)=>{const k=key+ip(req);hits.set(k,[...(hits.get(k)||[]),Date.now()])};
